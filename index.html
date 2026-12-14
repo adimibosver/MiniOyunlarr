@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>MiniOyunlar — Oyna ve keşfet</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-icon">🎮</span> MiniOyunlar</a>
+  <nav><a href="#kesfet">Oyunları keşfet</a><a class="nav-publish" href="#yayınla">Oyun yayınla</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">OYUNUNU PAYLAŞ · EĞLENCEYE KATIL</span>
+      <h1>Oyna. Keşfet.<br><span>Paylaş.</span></h1>
+      <p>Bağımsız mini oyunların buluşma noktası. Yeni oyunları keşfet, kendi yaptığın HTML oyununu yayınla.</p>
+      <a class="primary-btn" href="#kesfet">Oyunları keşfet <span>→</span></a>
+    </div>
+    <div class="hero-art" aria-label="Oyun kumandası illüstrasyonu">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="gamepad">🎮</div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+    </div>
+  </section>
+
+  <section class="section" id="kesfet">
+    <div class="section-heading"><div><span class="eyebrow">OYUN KÜTÜPHANESİ</span><h2>Keşfedilecek oyunlar</h2></div><span class="count" id="game-count">Yükleniyor…</span></div>
+    <div class="toolbar"><label class="search"><span>⌕</span><input id="search" placeholder="Oyunlarda ara…" aria-label="Oyunlarda ara"></label>
+      <select id="sort" aria-label="Sıralama"><option value="new">En yeni</option><option value="popular">En çok oynanan</option><option value="az">A-Z</option></select>
+    </div>
+    <div id="games" class="game-grid"><div class="loading">Oyunlar yükleniyor…</div></div>
+  </section>
+
+  <section class="publish-section" id="yayınla">
+    <div class="publish-intro"><span class="eyebrow">SENİN SAHNEN</span><h2>Oyunun hazır mı?</h2><p>Kendi yaptığın HTML oyununu yükle. Yayınlandıktan sonra MiniOyunlar ziyaretçileri oyunu açıp oynayabilir.</p>
+      <div class="tip">💡 <span><b>İpucu:</b> Oyunun tek bir .html dosyası olmalı. Görseller ve kodlar dosyanın içinde bulunmalı.</span></div>
+    </div>
+    <form id="publish-form" class="publish-card">
+      <label>Oyun adı<input name="title" maxlength="60" required placeholder="Örn. Uzay Macerası"></label>
+      <label>Kısa açıklama<textarea name="description" maxlength="240" rows="3" placeholder="Oyunun nasıl bir oyun?"></textarea></label>
+      <label>HTML oyun dosyası<input name="game" type="file" accept=".html,text/html" required></label>
+      <label>Yayınlama anahtarı<input name="key" type="password" required placeholder="Site yöneticisinden aldığın anahtar"></label>
+      <button class="primary-btn submit-btn" type="submit">Oyunu yayınla <span>↑</span></button>
+      <p class="form-note" id="form-status">Yalnızca kendi oluşturduğun veya paylaşma iznin olan oyunları yükle.</p>
+    </form>
+  </section>
+</main>
+<footer><a class="brand" href="/"><span class="brand-icon">🎮</span> MiniOyunlar</a><span>Oyununu paylaş, eğlenceyi çoğalt.</span></footer>
+
+<div class="modal" id="game-modal" aria-hidden="true">
+ <div class="modal-panel"><div class="modal-head"><div><span class="eyebrow">ŞİMDİ OYNUYORSUN</span><h3 id="modal-title">Oyun</h3></div><button id="close-modal" class="close" aria-label="Kapat">×</button></div>
+ <iframe id="game-frame" title="Oyun alanı" sandbox="allow-scripts allow-pointer-lock" allow="fullscreen"></iframe>
+ <p class="safety-note">Oyun ayrı ve kısıtlı bir alanda açılır. Kişisel bilgilerini oyunlara girme.</p></div>
+</div>
+<script src="/app.js"></script>
+</body></html>
